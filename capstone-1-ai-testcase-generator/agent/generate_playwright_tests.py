@@ -21,7 +21,17 @@ test('Invalid Password', async ({ page }) => {
 });
 """
 
+
 if __name__ == "__main__":
-    output_file = Path("../output/playwright_tests.spec.ts")
+    # Resolve paths relative to THIS file (robust)
+    BASE_DIR = Path(__file__).resolve().parent.parent
+    OUTPUT_DIR = BASE_DIR / "output"
+
+    # Ensure output directory exists
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    output_file = OUTPUT_DIR / "playwright_tests.spec.ts"
     output_file.write_text(generate_playwright_tests(), encoding="utf-8")
-    print("Playwright test skeleton generated.")
+
+    print("✅ Playwright test skeleton generated successfully.")
+    print(f"📝 Output: {output_file}")
